@@ -1,0 +1,11 @@
+# Sources and tooling are not needed in the packaged extension; only the
+# bundled notebook-out/ output, manifest, README and LICENSE ship.
+.vscode/**
+src/**
+scripts/**
+node_modules/**
+.gitignore
+.vscodeignore
+package-lock.json
+**/*.map
+docs/**

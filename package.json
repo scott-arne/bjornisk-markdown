@@ -27,9 +27,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
-    "package": "vsce package --allow-missing-repository --skip-license"
+    "vscode:prepublish": "node scripts/build.mjs",
+    "package": "vsce package --allow-missing-repository"
   },
   "devDependencies": {
+    "@vscode/vsce": "^3.0.0",
     "esbuild": "^0.23.0"
   },
   "allowScripts": {
