@@ -108,6 +108,41 @@ const structure = `
   color: var(--bj-text-secondary-color);
 }
 
+/* GitHub-style alerts (callouts). A callout blockquote drops the plain
+   blockquote bar/indent in favor of a tinted box with a colored left bar and a
+   colored, icon-prefixed title. Colors come from the per-kind tokens below. */
+#preview blockquote.bj-callout {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  color: var(--bj-text-color);
+  border: 1px solid var(--bj-callout-border);
+  border-left: 0.25em solid var(--bj-callout-bar);
+  border-radius: 0.4em;
+  background-color: var(--bj-callout-bg);
+}
+#preview blockquote.bj-callout > :first-child { margin-top: 0; }
+#preview blockquote.bj-callout > :last-child { margin-bottom: 0; }
+
+#preview .bj-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 0.4em 0;
+  font-family: var(--bj-headers-font);
+  font-weight: 600;
+  color: var(--bj-callout-title);
+}
+#preview .bj-callout-title svg {
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+#preview .bj-callout-note      { --bj-callout-bar: var(--bj-cl-note-bar);      --bj-callout-bg: var(--bj-cl-note-bg);      --bj-callout-border: var(--bj-cl-note-border);      --bj-callout-title: var(--bj-cl-note-title); }
+#preview .bj-callout-tip       { --bj-callout-bar: var(--bj-cl-tip-bar);       --bj-callout-bg: var(--bj-cl-tip-bg);       --bj-callout-border: var(--bj-cl-tip-border);       --bj-callout-title: var(--bj-cl-tip-title); }
+#preview .bj-callout-important { --bj-callout-bar: var(--bj-cl-important-bar); --bj-callout-bg: var(--bj-cl-important-bg); --bj-callout-border: var(--bj-cl-important-border); --bj-callout-title: var(--bj-cl-important-title); }
+#preview .bj-callout-warning   { --bj-callout-bar: var(--bj-cl-warning-bar);   --bj-callout-bg: var(--bj-cl-warning-bg);   --bj-callout-border: var(--bj-cl-warning-border);   --bj-callout-title: var(--bj-cl-warning-title); }
+#preview .bj-callout-caution   { --bj-callout-bar: var(--bj-cl-caution-bar);   --bj-callout-bg: var(--bj-cl-caution-bg);   --bj-callout-border: var(--bj-cl-caution-border);   --bj-callout-title: var(--bj-cl-caution-title); }
+
 /* Thematic break. */
 #preview hr {
   border: none;
@@ -144,7 +179,7 @@ const structure = `
 /**
  * Theme token block. Reused for light and dark by swapping values.
  *
- * @param {{ text: string, textSecondary: string, bgSecondary: string, stroke: string, accent: string }} t
+ * @param {{ text: string, textSecondary: string, bgSecondary: string, stroke: string, accent: string, callouts: string }} t
  * @returns {string}
  */
 function tokens(t) {
@@ -171,7 +206,43 @@ function tokens(t) {
   --bj-separator-color: ${t.stroke};
   --bj-table-border-color: ${t.stroke};
   --bj-table-alt-bg-color: ${t.bgSecondary};
-`;
+${t.callouts}`;
+}
+
+/**
+ * Per-kind callout color tokens. Hues match the reference theme: NOTE blue
+ * (209), TIP green (103), IMPORTANT purple (298), WARNING yellow (45), CAUTION
+ * orange/red (31). The bar is a strong hue, the background a low-alpha tint, and
+ * the title a saturated hue tuned for contrast against the surface.
+ *
+ * @param {'light' | 'dark'} mode
+ * @returns {string}
+ */
+function callouts(mode) {
+  // hsl triples per kind: [hue, sat%, light% used for the bar].
+  const hue = {
+    note: 209,
+    tip: 103,
+    important: 298,
+    warning: 45,
+    caution: 31,
+  };
+  // Title lightness/saturation differ by theme so text stays legible: darker,
+  // saturated titles on light surfaces; lighter, airier titles on dark.
+  const title = mode === 'dark'
+    ? { s: 70, l: 68 }
+    : { s: 70, l: 38 };
+  const barL = mode === 'dark' ? 55 : 42;
+  const bgA = mode === 'dark' ? 0.14 : 0.12;
+  const borderA = mode === 'dark' ? 0.30 : 0.22;
+
+  return Object.entries(hue)
+    .map(([k, h]) => `
+  --bj-cl-${k}-bar: hsl(${h}, 70%, ${barL}%);
+  --bj-cl-${k}-bg: hsla(${h}, 70%, ${mode === 'dark' ? 45 : 55}%, ${bgA});
+  --bj-cl-${k}-border: hsla(${h}, 60%, ${mode === 'dark' ? 55 : 40}%, ${borderA});
+  --bj-cl-${k}-title: hsl(${h}, ${title.s}%, ${title.l}%);`)
+    .join('');
 }
 
 // Light theme base color values.
@@ -181,6 +252,7 @@ const light = {
   bgSecondary: '#F3F5F7',
   stroke: '#d9d9d9',
   accent: '#1874D3',
+  callouts: callouts('light'),
 };
 
 // Dark theme base color values.
@@ -190,6 +262,7 @@ const dark = {
   bgSecondary: '#2E2F30',
   stroke: '#525354',
   accent: '#44a2e5',
+  callouts: callouts('dark'),
 };
 
 export const bjornCss = `

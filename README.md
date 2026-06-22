@@ -28,6 +28,9 @@ blocks, blockquotes, tables, and themed colors.
 - **Heading scale** — `h1` 2em → `h2` 1.6em → `h3` 1.27em, with matching spacing.
 - **Code** — inline and fenced blocks with themed background, border, and radius.
 - **Blockquotes** — accent bar in the theme color.
+- **Callouts** — GitHub-style alerts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`,
+  `> [!WARNING]`, `> [!CAUTION]`) render as titled, color-coded boxes with an
+  icon: NOTE blue, TIP green, IMPORTANT purple, WARNING yellow, CAUTION orange.
 - **Tables** — themed borders and alternating row backgrounds.
 - **Theme switching** — light and dark palettes selected from the VS Code theme
   via `:host-context(.vscode-dark/.vscode-light)`, with a `prefers-color-scheme`
@@ -64,9 +67,8 @@ Reload the window after installing.
 ## Scope and limits
 
 - The renderer is global: styles apply to **all** notebooks, not per-file.
-- This ships **no** new markdown syntax (no custom callout blocks); it is
-  presentation only. Adding syntax would require a markdown-it plugin via the
-  `extendMarkdownIt` hook, which is stubbed here.
+- Callout icons are recreations in the GitHub/Octicon visual style, not the
+  reference app's original glyphs.
 - The `markdown-style` cloning behavior is an internal VS Code implementation
   detail (long-relied-upon by KaTeX/Mermaid, but not a documented contract).
 

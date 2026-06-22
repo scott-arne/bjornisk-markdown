@@ -14,12 +14,14 @@
  *   `markdown-style` element here, our CSS lands inside every cell's shadow DOM —
  *   the only supported way to reach that otherwise-encapsulated markup.
  *
- * This module ships no markdown-it syntax extensions; it is pure presentation,
- * so `extendMarkdownIt` is a no-op. We still resolve the base renderer first
- * (matching KaTeX) to guarantee its stylesheet is present before ours.
+ * Beyond styling, this module adds GitHub-style alert (callout) parsing via the
+ * `extendMarkdownIt` hook so `[!NOTE]`/`[!TIP]`/etc. blockquotes render as
+ * titled callouts. We still resolve the base renderer first (matching KaTeX) to
+ * guarantee its stylesheet is present before ours.
  */
 
 import { bjornCss } from './styles.js';
+import { alertsPlugin } from './alerts.js';
 
 /**
  * Notebook renderer entrypoint.
@@ -38,9 +40,9 @@ export async function activate(ctx) {
   injectStyleOnce();
 
   return {
-    // No new markdown syntax — styling only.
-    extendMarkdownIt(_md) {
-      /* intentionally empty */
+    // Add GitHub-style alert (callout) parsing.
+    extendMarkdownIt(md) {
+      return alertsPlugin(md);
     },
   };
 }
