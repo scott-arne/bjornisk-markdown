@@ -2,10 +2,17 @@
   "name": "bjornisk-markdown",
   "displayName": "Bjørnisk Markdown",
   "description": "Style rendered notebook markdown cells with a Bjørn-like theme (Bear Sans UI / Roboto Mono, light + dark auto-switch).",
-  "version": "0.1.0",
-  "publisher": "local",
+  "version": "0.2.0",
+  "publisher": "scott-arne",
+  "author": {
+    "name": "Scott Arne Johnson"
+  },
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scott-arne/bjornisk-markdown.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -15,7 +22,7 @@
   "contributes": {
     "notebookRenderer": [
       {
-        "id": "local.bjornisk-markdown",
+        "id": "scott-arne.bjornisk-markdown",
         "displayName": "Bjørnisk Markdown",
         "entrypoint": {
           "extends": "vscode.markdown-it-renderer",
@@ -28,7 +35,7 @@
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
     "vscode:prepublish": "node scripts/build.mjs",
-    "package": "vsce package --allow-missing-repository"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.0.0",
