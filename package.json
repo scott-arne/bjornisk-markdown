@@ -2,7 +2,7 @@
   "name": "bjornisk-markdown",
   "displayName": "Bjørnisk Markdown",
   "description": "Style rendered notebook markdown cells with a Bjørn-like theme (Bear Sans UI / Roboto Mono, light + dark auto-switch).",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "scott-arne",
   "author": {
     "name": "Scott Arne Johnson"

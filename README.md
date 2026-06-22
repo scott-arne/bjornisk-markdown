@@ -31,6 +31,8 @@ blocks, blockquotes, tables, and themed colors.
 - **Callouts** — GitHub-style alerts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`,
   `> [!WARNING]`, `> [!CAUTION]`) render as titled, color-coded boxes with an
   icon: NOTE blue, TIP green, IMPORTANT purple, WARNING yellow, CAUTION orange.
+- **Highlights** — `==text==` renders as a highlighted `<mark>` using the
+  theme's highlight color (soft green on light, blue on dark).
 - **Tables** — themed borders and alternating row backgrounds.
 - **Theme switching** — light and dark palettes selected from the VS Code theme
   via `:host-context(.vscode-dark/.vscode-light)`, with a `prefers-color-scheme`

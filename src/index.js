@@ -22,6 +22,7 @@
 
 import { bjornCss } from './styles.js';
 import { alertsPlugin } from './alerts.js';
+import { highlightPlugin } from './highlight.js';
 
 /**
  * Notebook renderer entrypoint.
@@ -46,8 +47,9 @@ export async function activate(ctx) {
 
   injectStyleOnce();
 
-  // Register GitHub-style alert (callout) parsing on the shared markdown-it.
-  base.extendMarkdownIt((/** @type {any} */ md) => alertsPlugin(md));
+  // Register GitHub-style alert (callout) parsing and `==highlight==` support
+  // on the shared markdown-it.
+  base.extendMarkdownIt((/** @type {any} */ md) => highlightPlugin(alertsPlugin(md)));
 }
 
 /** Element id guard so repeated renderer loads don't stack duplicate styles. */

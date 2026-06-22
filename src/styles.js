@@ -81,6 +81,14 @@ const structure = `
   border-radius: 0.25em;
 }
 
+/* ==highlight== marks. */
+#preview mark {
+  color: var(--bj-highlight-text);
+  background-color: var(--bj-highlight-bg);
+  padding: 0.1em 0.25em;
+  border-radius: 0.25em;
+}
+
 /* Fenced / indented code blocks. */
 #preview pre {
   font-family: var(--bj-code-font);
@@ -179,7 +187,7 @@ const structure = `
 /**
  * Theme token block. Reused for light and dark by swapping values.
  *
- * @param {{ text: string, textSecondary: string, bgSecondary: string, stroke: string, accent: string, callouts: string }} t
+ * @param {{ text: string, textSecondary: string, bgSecondary: string, stroke: string, accent: string, hlBg: string, hlText: string, callouts: string }} t
  * @returns {string}
  */
 function tokens(t) {
@@ -206,6 +214,9 @@ function tokens(t) {
   --bj-separator-color: ${t.stroke};
   --bj-table-border-color: ${t.stroke};
   --bj-table-alt-bg-color: ${t.bgSecondary};
+
+  --bj-highlight-bg: ${t.hlBg};
+  --bj-highlight-text: ${t.hlText};
 ${t.callouts}`;
 }
 
@@ -252,6 +263,8 @@ const light = {
   bgSecondary: '#F3F5F7',
   stroke: '#d9d9d9',
   accent: '#1874D3',
+  hlBg: '#D3FFA4',   // reference default highlight (soft green) + dark text
+  hlText: '#1A3200',
   callouts: callouts('light'),
 };
 
@@ -262,6 +275,8 @@ const dark = {
   bgSecondary: '#2E2F30',
   stroke: '#525354',
   accent: '#44a2e5',
+  hlBg: '#215176',   // reference default highlight (blue) + light text
+  hlText: '#FFFFFF',
   callouts: callouts('dark'),
 };
 
