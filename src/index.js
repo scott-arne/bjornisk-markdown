@@ -26,8 +26,15 @@ import { alertsPlugin } from './alerts.js';
 /**
  * Notebook renderer entrypoint.
  *
- * @param {{ getRenderer(id: string): Promise<unknown> }} ctx
- * @returns {Promise<{ extendMarkdownIt(md: unknown): void }>}
+ * `extendMarkdownIt` is a method *on the base renderer's* returned API — it
+ * takes a callback that receives the shared markdown-it instance (the base
+ * implements it as `i => i(markdownItInstance)`). A renderer that `extends`
+ * another must therefore *call* `base.extendMarkdownIt(...)`; returning an
+ * object with an `extendMarkdownIt` method does nothing, because nothing invokes
+ * it. This mirrors how KaTeX registers its plugin.
+ *
+ * @param {{ getRenderer(id: string): Promise<any> }} ctx
+ * @returns {Promise<void>}
  */
 export async function activate(ctx) {
   // Ensure the base markdown-it renderer is loaded; its own `markdown-style`
@@ -39,12 +46,8 @@ export async function activate(ctx) {
 
   injectStyleOnce();
 
-  return {
-    // Add GitHub-style alert (callout) parsing.
-    extendMarkdownIt(md) {
-      return alertsPlugin(md);
-    },
-  };
+  // Register GitHub-style alert (callout) parsing on the shared markdown-it.
+  base.extendMarkdownIt((/** @type {any} */ md) => alertsPlugin(md));
 }
 
 /** Element id guard so repeated renderer loads don't stack duplicate styles. */
