@@ -1,29 +1,11 @@
 # Bjørnisk Markdown
 
-A VS Code extension that styles **rendered notebook markdown cells** with a
-Bjørn-like theme — a clean, editorial look built on the Bear Sans UI and
-Roboto Mono typefaces, with light and dark palettes that follow the active
-VS Code theme.
-
-## Why this exists
-
-VS Code renders notebook markdown cells inside a sandboxed shadow DOM. Ordinary
-settings expose only a few knobs (`notebook.markup.fontFamily`,
-`notebook.markup.fontSize`, `notebook.markdown.lineHeight`,
-`notebook.output.fontFamily`), and no supported setting injects arbitrary CSS.
-
-There is, however, one supported seam: the built-in markdown renderer clones
-every `<style class="markdown-style">` it finds in the document into each cell's
-shadow root. KaTeX and Mermaid use this to ship their styles. This extension
-declares a notebook renderer that `extends` the built-in
-`vscode.markdown-it-renderer` and appends such a style element, so a full
-stylesheet reaches the rendered cells — fonts, measure, heading scale, code
-blocks, blockquotes, tables, and themed colors.
+A VS Code extension that styles rendered notebook markdown cells with a
+clean, editorial theme.
 
 ## What it styles
 
-- **Typography** — Bear Sans UI for prose, Bear Sans UI Heading for headings,
-  Roboto Mono for code.
+- **Typography** — Bear Sans for prose and Roboto Mono for code.
 - **Reading measure** — content capped at `48em` for comfortable line length.
 - **Heading scale** — `h1` 2em → `h2` 1.6em → `h3` 1.27em, with matching spacing.
 - **Code** — inline and fenced blocks with themed background, border, and radius.
