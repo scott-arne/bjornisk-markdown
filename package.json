@@ -39,9 +39,9 @@
   },
   "devDependencies": {
     "@vscode/vsce": "^3.0.0",
-    "esbuild": "^0.23.0"
+    "esbuild": "^0.28.1"
   },
   "allowScripts": {
-    "esbuild@0.23.1": true
+    "esbuild@0.28.1": true
   }
 }
