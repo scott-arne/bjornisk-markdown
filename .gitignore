@@ -1,5 +1,5 @@
 node_modules/
-notebook-out/
+dist/
 *.vsix
 docs/superpowers
 docs/hyperpowers

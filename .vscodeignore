@@ -1,11 +1,16 @@
 # Sources and tooling are not needed in the packaged extension; only the
-# bundled notebook-out/ output, manifest, README and LICENSE ship.
+# bundled dist/index.js, manifest, README and LICENSE ship.
 .vscode/**
 src/**
 scripts/**
 node_modules/**
+notebook-out/**
 .gitignore
 .vscodeignore
+vrzn.toml
 package-lock.json
 **/*.map
 docs/**
+# Don't pack build artifacts into the vsix (the vsix is written to dist/ too).
+dist/**/*.vsix
+dist/*.vsix

@@ -69,13 +69,23 @@ npm run version:bump patch   # bump major | minor | patch
 npm run version:set 1.2.3    # set an explicit version
 ```
 
+## Build a .vsix
+
+```sh
+npm run package      # bundles src/ then writes dist/bjornisk-markdown-<version>.vsix
+```
+
+`package` is separate from `build` so the F5 dev loop stays fast: `build` only
+produces the `dist/index.js` bundle, while `package` produces the installable
+`.vsix`. Both artifacts land in `dist/`.
+
 ## Install locally
 
-Build, then either:
+Build the vsix (above), then:
 
-- copy this folder into `~/.vscode/extensions/`, or
-- `npm run package` to produce a `.vsix` and
-  `code --install-extension bjornisk-markdown-*.vsix`.
+```sh
+code --install-extension dist/bjornisk-markdown-*.vsix
+```
 
 Reload the window after installing.
 
