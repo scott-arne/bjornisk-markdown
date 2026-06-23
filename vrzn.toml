@@ -1,0 +1,12 @@
+# vrzn — version management for bjornisk-markdown.
+#
+# package.json is the single source of truth for the extension version. The
+# lock file is intentionally NOT listed: npm regenerates its version field from
+# package.json, and its "version" keys also include dependency versions that
+# vrzn's all-matches replacement would clobber. The "version" keys in
+# .vscode/*.json are file-format schema versions, not the extension version, so
+# they are excluded as well.
+
+[[locations]]
+file = "package.json"
+type = "package-json"

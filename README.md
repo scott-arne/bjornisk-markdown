@@ -56,6 +56,19 @@ npm run watch        # rebuild on change
 Then press **F5** ("Run Extension") to launch an Extension Development Host and
 open any `.ipynb` to see styled markdown cells.
 
+### Versioning
+
+The extension version lives in `package.json` (the single source of truth) and
+is mirrored into `package-lock.json`. Version changes are managed with
+[`vrzn`](https://github.com/scott-arne/vrzn) via `vrzn.toml`; the npm scripts
+below wrap it and resync the lock file automatically:
+
+```sh
+npm run version:check        # report the current version
+npm run version:bump patch   # bump major | minor | patch
+npm run version:set 1.2.3    # set an explicit version
+```
+
 ## Install locally
 
 Build, then either:

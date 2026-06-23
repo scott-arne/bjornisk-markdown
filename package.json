@@ -35,7 +35,12 @@
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
     "vscode:prepublish": "node scripts/build.mjs",
-    "package": "vsce package"
+    "package": "vsce package",
+    "version:check": "vrzn get",
+    "version:set": "vrzn -y set",
+    "postversion:set": "node scripts/sync-lock.mjs",
+    "version:bump": "vrzn -y bump",
+    "postversion:bump": "node scripts/sync-lock.mjs"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.0.0",
